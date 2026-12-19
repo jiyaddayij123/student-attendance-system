@@ -1,14 +1,57 @@
+
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Student Attendance</title>
+    <title>Student Attendance System</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <h1>Student Attendance System</h1>
 
-    <p>Welcome to our project!</p>
+    <h2>Add Student</h2>
+
+    <form id="studentForm">
+
+        <input type="text" id="name"
+        placeholder="Student Name" required>
+
+        <input type="text" id="roll"
+        placeholder="Roll Number" required>
+
+        <button type="submit">Add Student</button>
+
+    </form>
+
+    <h2>Student List</h2>
+
+    <ul id="studentList"></ul>
+
+    <script>
+
+        const form = document.getElementById("studentForm");
+
+        const studentList = document.getElementById("studentList");
+
+        form.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            let name = document.getElementById("name").value;
+            let roll = document.getElementById("roll").value;
+
+            let student = document.createElement("li");
+
+            student.textContent = roll + " - " + name;
+
+            studentList.appendChild(student);
+
+            form.reset();
+
+        });
+
+    </script>
 
 </body>
 </html>
